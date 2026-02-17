@@ -1,0 +1,339 @@
+:root {
+    --main-color: #03d08c;
+    --secondary-color: #dbdb00;
+    --section-padding: 60px;
+    --section-background: #f7f7e1;
+    --main-duration: 0.3s;
+}
+
+/* ================= Global ================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Exo 2', sans-serif;
+}
+html{
+    scroll-behavior: smooth;
+}
+
+/* ================= Container ================= */
+.container {
+    padding: 0 15px;
+    margin: auto;
+}
+
+@media (min-width: 768px) {
+    .container { width: 750px; }
+}
+@media (min-width: 992px) {
+    .container { width: 970px; }
+}
+@media (min-width: 1200px) {
+    .container { width: 1170px; }
+}
+
+/* ================= Special Heading ================= */
+.special-heading {
+    color: #8aa19b;
+    font-size: 80px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.special-heading + p {
+    margin-top: -20px;
+    text-align: center;
+    color: #8aa19b;
+}
+
+@media (max-width: 767px) {
+    .special-heading {
+        font-size: 50px;
+    }
+}
+
+/* ================= Header ================= */
+.header {
+    padding: 20px 0;
+    background: #f6f6f6;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    width: 60px;
+}
+
+.links {
+    position: relative;
+}
+
+.links .icon {
+    width: 30px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.links .icon span {
+    background: #333;
+    height: 3px;
+    margin-bottom: 5px;
+}
+
+/* القائمة */
+.links ul {
+    list-style: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 15px);
+    background: #fff;
+    min-width: 200px;
+    display: none;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.links:hover ul {
+    display: block;
+}
+
+
+.links ul li a {
+    display: block;
+    padding: 15px;
+    text-decoration: none;
+    color: #333;
+    transition: 0.3s;
+}
+
+.links ul li a:hover {
+    background: rgba(3, 208, 140, 0.1);
+    padding-left: 25px;
+}
+
+/* ================= Landing ================= */
+.landing {
+    background: url("../images/8.webp") center/cover no-repeat;
+    height: 100vh;
+    position: relative;
+}
+
+.landing .intro-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    width: 320px;
+}
+
+.landing h1 {
+    color: var(--main-color);
+    margin-bottom: 20px;
+}
+
+/* ================= Features ================= */
+.features {
+    padding: var(--section-padding) 0;
+    background: rgb(228, 248, 241);
+}
+
+.features .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.features .feat {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.features .feat:hover {
+    transform: translateY(-10px);
+}
+
+.features i {
+    font-size: 60px;
+    color: var(--main-color);
+}
+
+/* ================= Services ================= */
+.services {
+    padding: var(--section-padding) 0;
+}
+
+.services-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.srv {
+    display: flex;
+    margin-bottom: 40px;
+}
+
+.srv i {
+    color: var(--main-color);
+    margin-right: 20px;
+}
+
+@media (max-width: 767px) {
+    .srv {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.image.image-column {
+    position: relative; /* مهم عشان ::before يكون فوق الصورة */
+    display: inline-block;
+}
+
+.image.image-column img {
+    display: block;
+    width: 100%;
+    border-radius: 10px; /* اختياري لإطلالة جميلة */
+}
+
+/* حرف L فوق الصورة */
+.image.image-column::before {
+    content: "";
+    position: absolute;
+    top: 15px;       /* المسافة من الأعلى */
+    left: 15px;      /* المسافة من اليسار */
+    width: 60px;     /* طول الحرف */
+    height: 60px;   
+    border-left: 8px solid #03d08c; 
+    border-top: 8px solid #ff9800;   
+    z-index: 10;   
+}
+
+
+/* ================= Portfolio ================= */
+.portfolio {
+    padding: var(--section-padding) 0;
+    background: var(--section-background);
+}
+
+.portfolio-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 80px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card img {
+    width: 100%;
+}
+
+/* ================= About ================= */
+.about {
+    padding: var(--section-padding) 0;
+}
+
+.about-content {
+    margin-top: 100px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.about .image {
+    width: 250px;
+}
+
+.about .image img {
+    width: 100%;
+}
+
+.about .text {
+    flex-basis: calc(100% - 400px);
+}
+
+@media (max-width: 991px) {
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about .text {
+        flex-basis: 100%;
+    }
+
+    .about .image {
+        margin-bottom: 40px;
+    }
+}
+
+/* ================= Contact ================= */
+.contact {
+    padding: var(--section-padding) 0;
+    background: var(--section-background);
+    text-align: center;
+}
+
+.contact .label {
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--secondary-color);
+}
+
+.contact .link {
+    display: block;
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--main-color);
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.contact .social {
+    margin-top: 20px;
+}
+
+.contact .social i {
+    margin: 0 10px;
+    color: var(--secondary-color);
+}
+
+/* ================= Footer ================= */
+.footer {
+    background: var(--secondary-color);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.footer span {
+    color: var(--main-color);
+    font-weight: bold;
+}
